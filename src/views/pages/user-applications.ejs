@@ -1,0 +1,68 @@
+<%- include('../partials/header', { title: 'Riwayat Lamaran' }) %>
+
+<header class="bg-gradient-to-r from-[#0065D0] to-[#4A90E2] pb-32 pt-8 px-6 shadow-xl relative z-0">
+    <div class="max-w-4xl mx-auto relative z-10">
+        <a href="/dashboard" class="flex items-center text-blue-100 hover:text-white transition font-medium mb-8 w-fit text-sm">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Kembali ke Dashboard
+        </a>
+        <h1 class="text-3xl font-bold text-white">Riwayat Lamaran Saya</h1>
+        <p class="text-blue-100 opacity-90">Pantau status lamaran Anda di sini.</p>
+    </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-6 -mt-16 pb-20 relative z-20 space-y-8">
+    
+    <div class="bg-white rounded-[32px] p-8 shadow-xl border border-gray-100">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Status Lamaran Terbaru</h2>
+        
+        <p class="text-gray-500 mb-6 text-sm">Total Lamaran Terkirim: <strong><%= applications.length %></strong></p>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Lowongan</th>
+                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Tanggal Lamar</th>
+                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    <% if (applications.length === 0) { %>
+                        <tr>
+                            <td colspan="3" class="px-6 py-4 text-sm text-gray-500 text-center italic">Anda belum mengirimkan lamaran apa pun.</td>
+                        </tr>
+                    <% } %>
+                    
+                    <% applications.forEach(function(app) { %>
+                    <tr class="hover:bg-gray-50 transition">
+                        
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900"><%= app.Job.nama %></div>
+                            <div class="text-xs text-gray-500"><%= app.Job.perusahaan %> • <%= app.Job.lokasi %></div>
+                            <a href="/detail/<%= app.jobId %>" class="text-[10px] text-blue-500 hover:text-blue-700 hover:underline">Lihat Detail</a>
+                        </td>
+
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            <%= app.tanggal_lamar %>
+                        </td>
+
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <% 
+                                let statusClass = 'bg-yellow-100 text-yellow-800';
+                                if (app.status === 'accepted') statusClass = 'bg-green-100 text-green-800';
+                                if (app.status === 'rejected') statusClass = 'bg-red-100 text-red-800';
+                            %>
+                            <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full <%= statusClass %> uppercase">
+                                <%= app.status %>
+                            </span>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

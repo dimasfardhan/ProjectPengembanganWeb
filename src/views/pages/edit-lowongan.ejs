@@ -1,0 +1,152 @@
+<%- include('../partials/header', { title: 'Edit Lowongan' }) %>
+
+<div class="max-w-3xl mx-auto px-6 py-12">
+  <a
+    href="/admin"
+    class="inline-flex items-center text-gray-500 hover:text-red-600 transition mb-6 text-sm font-medium"
+  >
+    <svg
+      class="w-4 h-4 mr-2"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M10 19l-7-7m0 0l7-7m-7 7h18"
+      ></path>
+    </svg>
+    Batal & Kembali ke Admin
+  </a>
+
+  <div class="bg-white rounded-[32px] p-8 shadow-xl border border-gray-100">
+    <div class="mb-8 border-b border-gray-100 pb-6">
+      <h1 class="text-2xl font-bold text-gray-900 mb-2">
+        Edit Lowongan #<%= job.id %> 📝
+      </h1>
+      <p class="text-gray-500 text-sm">
+        Perbarui informasi lowongan <strong><%= job.nama %></strong> di sini.
+      </p>
+    </div>
+
+    <form
+      action="/lowongan/update/<%= job.id %>"
+      method="POST"
+      class="space-y-6"
+    >
+      <div>
+        <label class="block text-sm font-bold text-gray-700 mb-2"
+          >Nama Posisi</label
+        >
+        <input
+          type="text"
+          name="nama"
+          value="<%= job.nama %>"
+          class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-blue-500 outline-none transition"
+          required
+        />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2"
+            >Perusahaan</label
+          >
+          <input
+            type="text"
+            name="perusahaan"
+            value="<%= job.perusahaan %>"
+            class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-blue-500 outline-none transition"
+            required
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2"
+            >Lokasi</label
+          >
+          <input
+            type="text"
+            name="lokasi"
+            value="<%= job.lokasi %>"
+            placeholder="Contoh: Jakarta (Hybrid)"
+            class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-blue-500 outline-none transition"
+            required
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-gray-700 mb-2"
+          >Deskripsi Pekerjaan</label
+        >
+        <textarea
+          name="deskripsi"
+          rows="6"
+          class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-blue-500 outline-none transition"
+          required
+        ><%= job.deskripsi %></textarea>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-gray-700 mb-2"
+          >Kualifikasi / Syarat</label
+        >
+        <input
+          type="text"
+          name="syarat"
+          value="<%= job.syarat.join(', ') %>"
+          placeholder="Contoh: ReactJS, Python, Min. Semester 5"
+          class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-blue-500 outline-none transition"
+        />
+        <p class="text-xs text-gray-400 mt-2 flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Pisahkan setiap poin syarat dengan tanda koma (,).
+        </p>
+      </div>
+
+      <div
+        class="flex items-center gap-3 p-4 bg-green-50 rounded-xl border border-green-200 mb-6"
+      >
+        <input 
+            type="checkbox" 
+            name="is_verified" 
+            id="is_verified" 
+            class="w-5 h-5 text-green-600 rounded focus:ring-green-500 cursor-pointer accent-green-600" 
+            <%= job.is_verified ? 'checked' : '' %>
+        >
+        <label
+          for="is_verified"
+          class="font-bold text-gray-700 cursor-pointer select-none flex items-center gap-2"
+        >
+          <svg
+            class="w-5 h-5 text-green-600"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+          Tandai sebagai Lowongan Terpercaya (Verified)
+        </label>
+      </div>
+
+      <div class="pt-6 border-t border-gray-100 flex justify-end gap-3">
+        <a href="/admin" class="px-6 py-3 rounded-xl font-bold text-gray-500 hover:bg-gray-100 transition">Batal</a>
+        <button
+          type="submit"
+          class="bg-[#0065D0] hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-blue-500/20 transition transform active:scale-95 flex items-center gap-2"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          Simpan Perubahan
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

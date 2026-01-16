@@ -1,0 +1,108 @@
+<%- include('../partials/header', { title: 'Dashboard Mahasiswa' }) %>
+
+<header class="bg-[#0065D0] pb-20 pt-8 px-6 rounded-b-[50px] shadow-2xl relative overflow-hidden">
+    
+    <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/circuit.png')]"></div>
+
+    <nav class="max-w-7xl mx-auto flex justify-between items-center relative z-10 mb-16">
+        
+        <div class="text-white font-bold text-2xl tracking-tighter flex items-center gap-2">
+            <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            </div>
+            MAGANG.TI
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <a href="/riwayat-lamaran" class="text-blue-100 hover:text-white text-sm font-medium transition hover:underline">Riwayat Lamaran</a>
+            
+            <a href="/profil" class="flex items-center gap-3 bg-white/10 hover:bg-white/20 py-2 px-4 rounded-full transition backdrop-blur-sm border border-white/20 group">
+                <div class="text-right hidden sm:block">
+                    <p class="text-white text-sm font-bold group-hover:text-blue-100 transition"><%= user ? user.nama : 'Pengunjung' %></p>
+                    <p class="text-blue-200 text-[10px] uppercase tracking-wide"><%= user && user.jurusan ? user.jurusan : 'Mahasiswa' %></p>
+                </div>
+                
+                <div class="w-10 h-10 rounded-full border-2 border-blue-300 overflow-hidden bg-white shadow-sm relative">
+                    <% if (user && user.file_foto_profil) { %>
+                        <img src="/uploads/profil/<%= user.file_foto_profil %>" class="w-full h-full object-cover">
+                    <% } else { %>
+                        <img src="https://api.dicebear.com/7.x/initials/svg?seed=<%= user ? user.nama : 'Guest' %>&backgroundColor=ffffff&textColor=0065D0" class="w-full h-full object-cover">
+                    <% } %>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+        <h1 class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">Temukan Masa Depanmu 🚀</h1>
+        <p class="text-blue-100 text-lg mb-10 font-light opacity-90">Jelajahi lowongan magang yang telah dikurasi khusus untuk mahasiswa TI.</p>
+        
+        <form action="/dashboard" method="GET" class="bg-white p-2 rounded-full shadow-2xl flex items-center max-w-2xl mx-auto transform hover:scale-[1.01] transition duration-300">
+            <div class="pl-6 pr-4 py-3 border-r border-gray-100 flex items-center gap-2 text-gray-500 hidden sm:flex">
+                <span>🇮🇩 Indonesia</span>
+            </div>
+            <input type="text" name="search" value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>" placeholder="Cari posisi (e.g. Frontend, Data Analyst)..." class="flex-1 px-4 py-3 outline-none text-gray-700 bg-transparent placeholder-gray-400 font-medium">
+            <button type="submit" class="bg-[#0065D0] hover:bg-blue-700 text-white p-3 rounded-full transition shadow-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </button>
+        </form>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 mt-20 pb-20 relative z-20">
+    
+    <div class="flex items-center gap-2 mb-6">
+        <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+        <h2 class="text-lg font-bold text-gray-800">Lowongan Rekomendasi</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% if (typeof recommended !== 'undefined' && recommended.length > 0) { %>
+            <% recommended.forEach(item => { %>
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 group flex flex-col h-full">
+                    
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-blue-50 text-blue-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Technology</span>
+                        <% if(item.is_verified) { %>
+                             <svg class="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <% } %>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-gray-900 mb-1 group-hover:text-[#0065D0] transition"><%= item.nama %></h3>
+                    <p class="text-gray-500 text-sm mb-4"><%= item.perusahaan %></p>
+
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="flex items-center gap-1 text-xs text-gray-500 bg-gray-50 px-2 py-1 rounded border border-gray-100">💼 Fulltime</span>
+                        <span class="flex items-center gap-1 text-xs text-gray-500 bg-gray-50 px-2 py-1 rounded border border-gray-100">📍 <%= item.lokasi %></span>
+                        <span class="flex items-center gap-1 text-xs text-orange-600 bg-orange-50 px-2 py-1 rounded border border-orange-100 font-medium">💰 Paid</span>
+                    </div>
+
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex gap-3">
+                        <a href="/detail/<%= item.id %>" class="flex-1 py-2.5 rounded-lg border border-gray-200 text-gray-600 font-bold text-sm hover:bg-gray-50 transition text-center">Lihat Detail</a>
+                        
+                        <% if (typeof appliedJobIds !== 'undefined' && appliedJobIds.includes(item.id)) { %>
+                            <button disabled class="flex-1 py-2.5 rounded-lg bg-green-50 text-green-600 font-bold text-sm cursor-not-allowed flex items-center justify-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                Terkirim
+                            </button>
+                        <% } else { %>
+                            <a href="/lamar/<%= item.id %>" onclick="return confirm('Kirim lamaran untuk posisi <%= item.nama %>?')" class="flex-1 py-2.5 rounded-lg bg-[#0065D0] hover:bg-blue-700 text-center text-white font-bold text-sm shadow-lg shadow-blue-500/30 transition">
+                                Lamar
+                            </a>
+                        <% } %>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="col-span-3 text-center py-20">
+                <div class="bg-gray-50 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">Belum Ada Lowongan</h3>
+                <p class="text-gray-500">Database lowongan kosong atau belum ada yang direkomendasikan.</p>
+            </div>
+        <% } %>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>
